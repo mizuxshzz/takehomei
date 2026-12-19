@@ -1,0 +1,296 @@
+
+> takehome@4.0.0-rc.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: JHT pekerja 2 persen dan perusahaan 3,7 persen
+ok 1 - JHT pekerja 2 persen dan perusahaan 3,7 persen
+  ---
+  duration_ms: 1.486466
+  type: 'test'
+  ...
+# Subtest: batas JP 2026 berubah mulai Maret
+ok 2 - batas JP 2026 berubah mulai Maret
+  ---
+  duration_ms: 0.117817
+  type: 'test'
+  ...
+# Subtest: JP tidak menganggap konfigurasi tanpa cap sebagai nol
+ok 3 - JP tidak menganggap konfigurasi tanpa cap sebagai nol
+  ---
+  duration_ms: 0.164107
+  type: 'test'
+  ...
+# Subtest: calcBpjsJp memakai cap hanya bila konfigurasi terverifikasi
+ok 4 - calcBpjsJp memakai cap hanya bila konfigurasi terverifikasi
+  ---
+  duration_ms: 0.134142
+  type: 'test'
+  ...
+# Subtest: BPJS Kesehatan membatasi dasar upah atas Rp12 juta
+ok 5 - BPJS Kesehatan membatasi dasar upah atas Rp12 juta
+  ---
+  duration_ms: 0.22657
+  type: 'test'
+  ...
+# Subtest: BPJS Kesehatan memerlukan UMK/UMP jika upah di bawah batas atas
+ok 6 - BPJS Kesehatan memerlukan UMK/UMP jika upah di bawah batas atas
+  ---
+  duration_ms: 0.124698
+  type: 'test'
+  ...
+# Subtest: BPJS Kesehatan menerapkan batas bawah UMK/UMP
+ok 7 - BPJS Kesehatan menerapkan batas bawah UMK/UMP
+  ---
+  duration_ms: 0.190297
+  type: 'test'
+  ...
+# Subtest: PTKP dan kategori TER eksplisit
+ok 8 - PTKP dan kategori TER eksplisit
+  ---
+  duration_ms: 0.224778
+  type: 'test'
+  ...
+# Subtest: PTKP invalid ditolak
+ok 9 - PTKP invalid ditolak
+  ---
+  duration_ms: 0.363697
+  type: 'test'
+  ...
+# Subtest: TER resmi kategori A/B/C tervalidasi
+ok 10 - TER resmi kategori A/B/C tervalidasi
+  ---
+  duration_ms: 0.748145
+  type: 'test'
+  ...
+# Subtest: TER memilih tarif sesuai batas bruto kategori A
+ok 11 - TER memilih tarif sesuai batas bruto kategori A
+  ---
+  duration_ms: 0.268854
+  type: 'test'
+  ...
+# Subtest: TER kategori B dan C memakai tabel resminya
+ok 12 - TER kategori B dan C memakai tabel resminya
+  ---
+  duration_ms: 0.087562
+  type: 'test'
+  ...
+# Subtest: mode TER dapat dipakai saat tabel resmi terverifikasi
+ok 13 - mode TER dapat dipakai saat tabel resmi terverifikasi
+  ---
+  duration_ms: 1.738555
+  type: 'test'
+  ...
+# Subtest: hasil final tersedia bila seluruh komponen dan data payroll tersedia
+ok 14 - hasil final tersedia bila seluruh komponen dan data payroll tersedia
+  ---
+  duration_ms: 1.02413
+  type: 'test'
+  ...
+# Subtest: hasil final tetap diblokir bila UMK/UMP BPJS Kesehatan belum diisi
+ok 15 - hasil final tetap diblokir bila UMK/UMP BPJS Kesehatan belum diisi
+  ---
+  duration_ms: 1.525154
+  type: 'test'
+  ...
+# Subtest: validator TER menolak tabel kosong dan tabel belum diverifikasi
+ok 16 - validator TER menolak tabel kosong dan tabel belum diverifikasi
+  ---
+  duration_ms: 0.073571
+  type: 'test'
+  ...
+# Subtest: validator TER menolak overlap
+ok 17 - validator TER menolak overlap
+  ---
+  duration_ms: 0.056535
+  type: 'test'
+  ...
+# Subtest: validator TER menolak gap
+ok 18 - validator TER menolak gap
+  ---
+  duration_ms: 0.049966
+  type: 'test'
+  ...
+# Subtest: validator menerima bracket berurutan yang terverifikasi
+ok 19 - validator menerima bracket berurutan yang terverifikasi
+  ---
+  duration_ms: 0.047121
+  type: 'test'
+  ...
+# Subtest: JKK/JKM memakai tarif rekomposisi bagi peserta JKP
+ok 20 - JKK/JKM memakai tarif rekomposisi bagi peserta JKP
+  ---
+  duration_ms: 0.160131
+  type: 'test'
+  ...
+# Subtest: JKK/JKM memakai tarif dasar bila tidak terdaftar JKP
+ok 21 - JKK/JKM memakai tarif dasar bila tidak terdaftar JKP
+  ---
+  duration_ms: 0.114312
+  type: 'test'
+  ...
+# Subtest: status JKP yang belum diketahui tidak mengarang tarif JKK/JKM
+ok 22 - status JKP yang belum diketahui tidak mengarang tarif JKK/JKM
+  ---
+  duration_ms: 0.072229
+  type: 'test'
+  ...
+# Subtest: keringanan padat karya Januari 2026 diterapkan menurut status JKP
+ok 23 - keringanan padat karya Januari 2026 diterapkan menurut status JKP
+  ---
+  duration_ms: 0.098588
+  type: 'test'
+  ...
+# Subtest: JKK override ditandai sebagai asumsi pengguna
+ok 24 - JKK override ditandai sebagai asumsi pengguna
+  ---
+  duration_ms: 0.134252
+  type: 'test'
+  ...
+# Subtest: JKK menolak tingkat risiko di luar 1–5
+ok 25 - JKK menolak tingkat risiko di luar 1–5
+  ---
+  duration_ms: 0.067692
+  type: 'test'
+  ...
+# Subtest: Pasal 17 terverifikasi dan menghitung progresif per lapisan
+ok 26 - Pasal 17 terverifikasi dan menghitung progresif per lapisan
+  ---
+  duration_ms: 0.120371
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi pajak menghitung kurang bayar
+ok 27 - rekonsiliasi pajak menghitung kurang bayar
+  ---
+  duration_ms: 0.088683
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi pajak memisahkan lebih bayar
+ok 28 - rekonsiliasi pajak memisahkan lebih bayar
+  ---
+  duration_ms: 0.069835
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi pegawai masuk/keluar menghitung prorata bulan aktif
+ok 29 - rekonsiliasi pegawai masuk/keluar menghitung prorata bulan aktif
+  ---
+  duration_ms: 0.070095
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi tidak menyetahunkan hanya karena pegawai bekerja sebagian tahun
+ok 30 - rekonsiliasi tidak menyetahunkan hanya karena pegawai bekerja sebagian tahun
+  ---
+  duration_ms: 0.171779
+  type: 'test'
+  ...
+# Subtest: simulasi dapat merekonsiliasi masa akhir bila pengurang aktual disediakan
+ok 31 - simulasi dapat merekonsiliasi masa akhir bila pengurang aktual disediakan
+  ---
+  duration_ms: 17.048073
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi membulatkan PKP ke bawah ke ribuan
+ok 32 - rekonsiliasi membulatkan PKP ke bawah ke ribuan
+  ---
+  duration_ms: 0.150125
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi menolak input tidak valid dan data belum verified
+ok 33 - rekonsiliasi menolak input tidak valid dan data belum verified
+  ---
+  duration_ms: 0.089404
+  type: 'test'
+  ...
+# Subtest: simulasi menolak THR, pengurang tahunan, bulan aktif, dan bulan ekstra invalid
+ok 34 - simulasi menolak THR, pengurang tahunan, bulan aktif, dan bulan ekstra invalid
+  ---
+  duration_ms: 0.149645
+  type: 'test'
+  ...
+# Subtest: proyeksi bulanan memakai cap JP yang berbeda pada Januari dan Maret
+ok 35 - proyeksi bulanan memakai cap JP yang berbeda pada Januari dan Maret
+  ---
+  duration_ms: 0.243416
+  type: 'test'
+  ...
+# Subtest: bracket Pasal 17 dengan gap atau overlap ditolak
+ok 36 - bracket Pasal 17 dengan gap atau overlap ditolak
+  ---
+  duration_ms: 0.080421
+  type: 'test'
+  ...
+# Subtest: formatIdr(null) menghasilkan dash
+ok 37 - formatIdr(null) menghasilkan dash
+  ---
+  duration_ms: 0.083435
+  type: 'test'
+  ...
+# Subtest: simulasi mendukung masa kerja mulai di tengah tahun
+ok 38 - simulasi mendukung masa kerja mulai di tengah tahun
+  ---
+  duration_ms: 0.374062
+  type: 'test'
+  ...
+# Subtest: simulasi menolak masa kerja yang melewati Desember
+ok 39 - simulasi menolak masa kerja yang melewati Desember
+  ---
+  duration_ms: 0.089695
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi cocok dengan contoh pegawai tetap PMK 168/2023
+ok 40 - rekonsiliasi cocok dengan contoh pegawai tetap PMK 168/2023
+  ---
+  duration_ms: 0.085048
+  type: 'test'
+  ...
+# Subtest: TER bulanan memasukkan premi JKK, JKM, dan BPJS Kesehatan yang dibayar perusahaan
+ok 41 - TER bulanan memasukkan premi JKK, JKM, dan BPJS Kesehatan yang dibayar perusahaan
+  ---
+  duration_ms: 0.434224
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi mengikuti contoh pegawai baru yang sudah menjadi subjek pajak sejak awal tahun (PMK 168/2023)
+ok 42 - rekonsiliasi mengikuti contoh pegawai baru yang sudah menjadi subjek pajak sejak awal tahun (PMK 168/2023)
+  ---
+  duration_ms: 0.088283
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi annualisasi mengikuti contoh kewajiban pajak subjektif mulai September (PMK 168/2023)
+ok 43 - rekonsiliasi annualisasi mengikuti contoh kewajiban pajak subjektif mulai September (PMK 168/2023)
+  ---
+  duration_ms: 0.098117
+  type: 'test'
+  ...
+# Subtest: rekonsiliasi pegawai berhenti pada Agustus memisahkan lebih potong di masa terakhir
+ok 44 - rekonsiliasi pegawai berhenti pada Agustus memisahkan lebih potong di masa terakhir
+  ---
+  duration_ms: 0.084236
+  type: 'test'
+  ...
+# Subtest: state storage mengabaikan JSON rusak dan nilai non-object
+ok 45 - state storage mengabaikan JSON rusak dan nilai non-object
+  ---
+  duration_ms: 1.200256
+  type: 'test'
+  ...
+# Subtest: state hanya menyimpan object biasa dan tahan storage disabled
+ok 46 - state hanya menyimpan object biasa dan tahan storage disabled
+  ---
+  duration_ms: 0.248734
+  type: 'test'
+  ...
+# Subtest: UI boot, kalkulasi live, toggle biaya, skenario, dan cetak slip
+ok 47 - UI boot, kalkulasi live, toggle biaya, skenario, dan cetak slip
+  ---
+  duration_ms: 58.028747
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1296.145852

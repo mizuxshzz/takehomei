@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0e0b">
+  <meta name="description" content="Simulator estimasi penghasilan, PPh 21 TER, dan iuran BPJS pekerja penerima upah Indonesia.">
+  <meta property="og:title" content="TakeHome — Lihat gaji yang benar-benar kamu terima">
+  <meta property="og:description" content="Simulasi gaji dan potongan dalam satu tampilan.">
+  <title>TakeHome 4.0 — Simulator Gaji & Potongan</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<a class="skip" href="#simulasi">Lewati ke simulator</a>
+<header class="nav">
+  <a class="brand" href="#"><span class="brand-dot"></span>TakeHome</a>
+  <nav class="nav-links"><a href="#simulasi">Simulasi</a><a href="#rincian">Rincian</a><a href="#setahun">Setahun</a><a href="#scenarios">Skenario</a><a href="#payslip">Slip gaji</a><a href="#cara-kerja">Cara kerja</a><a href="#faq">FAQ</a></nav>
+  <div class="nav-actions"><button class="icon-btn" id="themeBtn" aria-label="Ganti tema">◐</button><a class="btn btn-small" href="#simulasi">Hitung gajiku <span>↗</span></a></div>
+</header>
+<main>
+<section class="hero wrap">
+  <div class="hero-copy reveal">
+    <p class="eyebrow"><span class="pulse"></span> SIMULATOR GAJI INDONESIA · 2026</p>
+    <h1>Gaji kotor itu <em>fiksi.</em><br>Kenali angka<br>yang tersisa.</h1>
+    <p class="hero-lead">Lihat simulasi potongan BPJS, THR, dan gambaran gaji bersih dalam satu tempat. Gratis, tanpa login.</p>
+    <div class="hero-actions"><a class="btn" href="#simulasi">Mulai hitung <span>↘</span></a><a class="text-link" href="#cara-kerja">Lihat cara kerja →</a></div>
+    <div class="hero-proof"><span>01 / PRIVAT DI BROWSER</span><span>02 / TANPA LOGIN</span><span>03 / ESTIMASI TRANSPARAN</span></div>
+  </div>
+  <div class="hero-ticket reveal">
+    <div class="ticket-top"><span>TAKEHOME / PREVIEW</span><span>NO. 001</span></div>
+    <div class="ticket-label">CONTOH GAJI BULANAN</div>
+    <div class="ticket-amount">Rp 10.000.000</div>
+    <div class="ticket-rule"></div>
+    <div class="ticket-row"><span>BPJS pekerja diketahui</span><b>− Rp 300.000*</b></div>
+    <div class="ticket-row"><span>PPh 21 TER non-final</span><b>− Rp 200.000*</b></div>
+    <div class="ticket-rule"></div>
+    <div class="ticket-total"><span>HASIL SIMULASI</span><strong>Belum final</strong></div>
+    <div class="ticket-stamp">ESTIMASI</div>
+    <p class="ticket-note">*Contoh ilustratif. JP memakai batas periode 2026; BPJS Kesehatan perlu UMK/UMP jika upah di bawah batas atas.</p>
+  </div>
+</section>
+<div class="ticker"><div>PTKP　·　TER　·　JHT　·　JP　·　THR　·　NPWP　·　PPh 21　·　TAKE-HOME　·　</div></div>
+
+<section class="section wrap" id="simulasi">
+  <div class="section-head"><div><p class="eyebrow">01 / SIMULATOR</p><h2>Mulai dari angka<br><em>gajimu.</em></h2></div><p class="section-desc">Ubah input untuk melihat potongan BPJS dan PPh 21. TER dihitung atas bruto kena pajak, termasuk iuran JKK, JKM, dan BPJS Kesehatan yang dibayar perusahaan. Masa pajak terakhir direkonsiliasi dengan Pasal 17.</p></div>
+  <div class="sim-grid">
+    <div class="panel input-panel">
+      <div class="panel-head"><span>DATA PENGHASILAN</span><button class="subtle" id="resetBtn">Reset ↺</button></div>
+      <label class="field-label" for="salary">Gaji pokok per bulan</label>
+      <div class="money-input"><span>Rp</span><input id="salary" inputmode="numeric" value="10000000" aria-label="Gaji pokok"></div>
+      <input id="salaryRange" class="range" aria-label="Atur gaji pokok" type="range" min="3000000" max="100000000" step="100000" value="10000000">
+      <div class="range-meta"><span>Rp 3 jt</span><span>Rp 100 jt</span></div>
+      <div class="two-fields">
+        <div><label class="field-label" for="fixed">Tunjangan tetap</label><div class="small-money"><span>Rp</span><input id="fixed" inputmode="numeric" value="0"></div></div>
+        <div><label class="field-label" for="variable">Tunjangan tidak tetap</label><div class="small-money"><span>Rp</span><input id="variable" inputmode="numeric" value="0"></div></div>
+      </div>
+      <div class="field-divider"></div>
+      <label class="field-label" for="status">Status PTKP</label>
+      <select id="status" class="select"><option value="TK/0">Tidak kawin · 0 tanggungan (TK/0)</option><option value="TK/1">Tidak kawin · 1 tanggungan (TK/1)</option><option value="TK/2">Tidak kawin · 2 tanggungan (TK/2)</option><option value="TK/3">Tidak kawin · 3 tanggungan (TK/3)</option><option value="K/0">Kawin · 0 tanggungan (K/0)</option><option value="K/1">Kawin · 1 tanggungan (K/1)</option><option value="K/2">Kawin · 2 tanggungan (K/2)</option><option value="K/3">Kawin · 3 tanggungan (K/3)</option></select>
+      <div class="two-fields">
+        <div><label class="field-label" for="thr">THR (kelipatan upah tetap)</label><input id="thr" class="plain-input" type="number" min="0" max="5" step=".5" value="1"><small class="muted">Asumsi nominal: kelipatan gaji pokok + tunjangan tetap. Bukan penentu hak THR/pro-rata masa kerja.</small></div>
+        <div><label class="field-label" for="thrMonth">Bulan THR</label><select id="thrMonth" class="select"><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option><option value="1">Januari</option><option value="2">Februari</option></select></div>
+      </div>
+      <div class="toggle-row"><div><b>Tampilkan iuran perusahaan</b><small>Iuran perusahaan ditampilkan terpisah, bukan potongan gaji.</small></div><label class="switch"><input id="companyPays" type="checkbox" checked aria-label="Tampilkan iuran perusahaan"><span></span></label></div>
+      <div class="toggle-row"><div><b>Punya NPWP / identitas pajak</b><small>Informasi saja; fitur penyesuaian identitas pajak belum dimodelkan.</small></div><label class="switch"><input id="npwp" type="checkbox" checked aria-label="Memiliki NPWP atau identitas pajak"><span></span></label></div>
+      <div class="two-fields">
+        <div><label class="field-label" for="jkk">Tingkat risiko JKK</label><select id="jkk" class="select"><option value="1">1 · Sangat rendah</option><option value="2">2 · Rendah</option><option value="3">3 · Sedang</option><option value="4">4 · Tinggi</option><option value="5">5 · Sangat tinggi</option></select><small class="muted">Tarif JKK/JKM bergantung status JKP. Peserta JKP: JKK 0,10%–1,60% dan JKM 0,20%; non-JKP: JKK 0,24%–1,74% dan JKM 0,30%.</small><label class="field-label" for="customJkkRate">Override tarif JKK (opsional, desimal)</label><input id="customJkkRate" class="plain-input" type="number" min="0" max="0.99" step="0.0001" placeholder="Isi sesuai tagihan BPJS bila khusus"></div>
+        <div><label class="field-label" for="bonus">Bonus tahunan</label><input id="bonus" class="plain-input" type="number" min="0" value="0"></div>
+      </div>
+      <div class="two-fields jkp-fields">
+        <div><label class="field-label" for="jkpParticipation">Status kepesertaan JKP</label><select id="jkpParticipation" class="select"><option value="">Belum dipastikan</option><option value="yes">Terdaftar JKP</option><option value="no">Tidak terdaftar / tidak memenuhi syarat</option></select><small class="muted">Pilih sesuai data kepesertaan perusahaan.</small></div>
+        <div><label class="field-label" for="padatKaryaRelief">Keringanan JKK padat karya · Jan 2026</label><select id="padatKaryaRelief" class="select"><option value="">Belum dipastikan</option><option value="yes">Perusahaan memenuhi syarat</option><option value="no">Tidak memenuhi syarat</option></select><small class="muted">Hanya relevan untuk iuran Januari 2026; perusahaan harus memenuhi syarat jumlah pekerja dan sektor industri padat karya tertentu menurut PP 7/2025 jo. PP 36/2025.</small></div>
+      </div>
+      <div class="minimum-wage-field"><label class="field-label" for="minimumWage">UMK/UMP wilayah kerja (Rp/bulan)</label><input id="minimumWage" class="plain-input" type="number" min="1" step="1000" placeholder="Masukkan UMK/UMP resmi 2026"><small class="muted">Diperlukan untuk batas bawah dasar iuran BPJS Kesehatan bila upah tetap di bawah Rp12 juta. Gunakan UMK; jika tidak ditetapkan, gunakan UMP. Pengecualian usaha mikro/kecil belum dimodelkan.</small></div>
+      <button class="btn btn-full" id="exampleBtn">Gunakan contoh Rp10 juta ↗</button>
+    </div>
+    <div class="result-column">
+      <div class="result-card">
+        <div class="result-top"><span>ESTIMASI PARSIAL · SEBELUM PPh 21</span><span class="live-dot">● LIVE</span></div>
+        <p class="result-caption">Sisa parsial setelah komponen BPJS yang diketahui</p>
+        <div class="result-number" id="netResult">Rp 9.700.000</div>
+        <div class="result-bottom"><span>Potongan BPJS pekerja</span><b id="deductionResult">Rp 300.000</b></div>
+        <div class="result-bottom"><span>PPh 21 (periode terpilih)</span><b class="pending" id="taxResult">—</b></div>
+        <div class="result-disclaimer">Angka ini adalah sisa tunai parsial sebelum PPh 21. Untuk menghitung PPh, bruto kena pajak juga memasukkan iuran JKK, JKM, dan BPJS Kesehatan yang dibayar perusahaan. Lengkapi status JKP dan UMK/UMP.</div><div id="regStatus" class="status-pill status-pending" role="status">Perlu verifikasi</div><ul id="warningList" class="warning-list" aria-live="polite"></ul>
+      </div>
+      <div class="mini-stats">
+        <div class="mini-stat"><span>JHT pekerja</span><b id="jhtVal">Rp 200.000</b><small>2% dari upah tetap</small></div>
+        <div class="mini-stat"><span>JP pekerja</span><b id="jpVal">Rp 100.000</b><small>1% · batas upah</small></div>
+        <div class="mini-stat"><span>BPJS Kesehatan</span><b id="healthVal">Rp 100.000</b><small>1% · batas upah Rp12 jt</small></div>
+      </div>
+      <div class="notice"><span class="notice-icon">i</span><div><b id="reconcileNoticeTitle">Rekonsiliasi pajak masa terakhir belum lengkap</b><p id="reconcileNoticeBody">Tarif TER kategori A, B, dan C mengikuti PP 58/2023. Masa pajak terakhir direkonsiliasi dengan Pasal 17; biaya jabatan dan iuran JHT/JP dihitung otomatis, sedangkan pengurang tambahan harus diisi bila ada.</p><a href="#cara-kerja">Lihat dasar dan batasan ↓</a></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="rincian">
+  <div class="section-head"><div><p class="eyebrow">02 / RINCIAN POTONGAN</p><h2>Ke mana perginya<br><em>uangmu?</em></h2></div><p class="section-desc">Potongan pekerja yang dapat dihitung dari data input. Iuran perusahaan ditampilkan terpisah karena bukan potongan dari gaji pekerja.</p></div>
+  <div class="breakdown-grid">
+    <div class="flow-panel panel"><div class="panel-head"><span>ALIRAN GAJI BULANAN</span><span class="muted">ILUSTRASI</span></div>
+      <div class="flow-line"><div class="flow-head"><span>Penghasilan bulanan sebelum potongan</span><b id="flowGross">Rp 10.000.000</b></div><div class="flow-track"><span id="flowNetBar"></span><i id="flowJhtBar"></i><i id="flowJpBar"></i><i id="flowHealthBar"></i></div></div>
+      <div class="flow-legend"><span><i class="c-net"></i> Sisa setelah BPJS</span><span><i class="c-jht"></i> JHT</span><span><i class="c-jp"></i> JP</span><span><i class="c-health"></i> Kesehatan</span></div>
+      <div class="flow-total"><span>Setelah komponen terverifikasi</span><b id="flowTake">Rp 9.700.000</b></div>
+    </div>
+    <div class="cost-panel panel"><div class="panel-head"><span>IURAN PERUSAHAAN</span><span class="muted">DI LUAR GAJI BERSIH</span></div>
+      <div class="cost-row"><span>JHT perusahaan · 3,7%</span><b id="companyJht">Rp 370.000</b></div>
+      <div class="cost-row"><span>JP perusahaan · 2%</span><b id="companyJp">Rp 200.000</b></div>
+      <div class="cost-row"><span>JKK · risiko / status JKP</span><b id="companyJkk">—</b></div>
+      <div class="cost-row"><span>JKM · status JKP</span><b id="companyJkm">—</b></div>
+      <div class="cost-row"><span>Kesehatan · 4%</span><b id="companyHealth">Rp 400.000</b></div>
+      <div class="cost-total"><span>Total iuran perusahaan (hanya lengkap bila parameter terisi)</span><b id="companyTotal">—</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" id="setahun">
+  <div class="section-head"><div><p class="eyebrow">03 / PROYEKSI</p><h2>Perjalanan<br><em>12 bulan.</em></h2></div><p class="section-desc">Tabel menunjukkan sisa setelah komponen BPJS yang diketahui. Tentukan bulan mulai dan jumlah bulan kerja; batas JP 2026 berubah mulai Maret. PPh 21 masa pajak terakhir membutuhkan data pengurang tahunan.</p></div>
+  <div class="two-fields active-months"><div><label class="field-label" for="startMonth">Bulan mulai bekerja</label><select id="startMonth" class="select"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select></div><div><label class="field-label" for="activeMonths">Jumlah bulan aktif (1–12)</label><input id="activeMonths" class="plain-input" type="number" min="1" max="12" value="12"></div><div><label class="field-label" for="bonusMonth">Bulan bonus</label><select id="bonusMonth" class="select"><option value="12">Desember</option><option value="6">Juni</option><option value="3">Maret</option></select></div></div>
+  <div class="toggle-row annualize-row"><div><b>Kewajiban pajak subjektif dimulai/berakhir di bagian tahun</b><small>Centang hanya jika kondisi pajak subjektif memang baru dimulai atau berakhir di tengah tahun; pajak dapat disetahunkan lalu diprorata.</small></div><label class="switch"><input id="annualizeTaxSubject" type="checkbox" aria-label="Annualisasi pajak untuk kewajiban subjektif bagian tahun"><span></span></label></div>
+  <div class="annual-deduction-input"><label class="field-label" for="annualDeductible">Pengurang tambahan setahun (opsional)</label><input id="annualDeductible" class="plain-input" type="number" min="0" step="1000" placeholder="Zakat wajib / iuran pensiun lain"><small class="muted">Biaya jabatan (5%, maksimal Rp500.000/bulan) serta iuran JHT/JP pekerja dihitung otomatis. Isi hanya pengurang tambahan yang memenuhi syarat dan dibayar melalui pemberi kerja, misalnya zakat wajib. Jangan masukkan iuran perusahaan atau hitung ganda.</small><small class="muted" id="annualDeductionSummary">Rincian pengurang otomatis akan tampil setelah simulasi.</small></div>
+  <div class="year-summary"><div><span>PROYEKSI PARSIAL SETAHUN</span><b id="yearNet">Rp 116.400.000</b><small>Parsial · sebelum pajak</small></div><div><span>TOTAL THR</span><b id="yearThr">Rp 10.000.000</b><small>Ilustrasi sebelum pajak</small></div><div><span>RATA-RATA / BULAN</span><b id="yearAvg">Rp 10.533.333</b><small>Parsial · sebelum pajak</small></div></div>
+  <div class="table-wrap"><table><thead><tr><th>BULAN</th><th>BRUTO TUNAI + THR/BONUS</th><th>BRUTO KENA PAJAK</th><th>BPJS PEKERJA</th><th>PPh 21</th><th>SISA PARSIAL</th></tr></thead><tbody id="monthRows"></tbody></table></div>
+  <div class="table-actions"><button class="btn btn-outline" id="csvBtn">Unduh CSV ↓</button><span class="muted">Data dihitung lokal di perangkatmu.</span></div>
+</section>
+
+<section class="section wrap" id="thr-preview">
+  <div class="section-head"><div><p class="eyebrow">04 / THR & BONUS</p><h2>Hitung tambahan<br><em>penghasilan.</em></h2></div><p class="section-desc">Lihat dampak THR dan bonus terhadap proyeksi kas sebelum pajak.</p></div>
+  <div class="thr-card panel"><div><span class="eyebrow">ESTIMASI THR KOTOR</span><b id="thrGross" class="thr-number">Rp 10.000.000</b><p class="muted">Asumsi kelipatan dari gaji pokok + tunjangan tetap. Nominal hak THR aktual mengikuti masa kerja dan ketentuan yang berlaku.</p></div><div class="thr-side"><span>Bulan pencairan</span><b id="thrMonthLabel">Maret</b><span>Estimasi THR setelah BPJS</span><b id="thrAfter">Rp 10.000.000</b><small>Pajak tambahan belum dihitung.</small></div></div>
+</section>
+
+<section class="section wrap" id="scenarios">
+  <div class="section-head"><div><p class="eyebrow">05 / MULTI-SKENARIO</p><h2>Uji beberapa<br><em>kemungkinan.</em></h2></div><p class="section-desc">Simpan hingga lima skenario untuk membandingkan bruto dan estimasi parsial. Pajak dan potongan yang belum terverifikasi tetap ditampilkan sebagai tanda pisah.</p></div>
+  <div class="scenario-controls panel"><label class="field-label" for="scenarioName">Nama skenario</label><input id="scenarioName" class="plain-input" maxlength="32" value="Tawaran saat ini"><button class="btn btn-small" id="saveScenario">Simpan skenario +</button><button class="btn btn-small btn-outline" id="clearScenarios">Hapus skenario</button></div>
+  <p id="scenarioNotice" class="scenario-notice" role="status" aria-live="polite" hidden></p>
+  <div class="table-wrap"><table><thead><tr><th>SKENARIO</th><th>BRUTO TUNAI SETAHUN</th><th>BPJS PEKERJA / BULAN TERPILIH</th><th>PPh 21 / BULAN TERPILIH</th><th>SISA PARSIAL / BULAN TERPILIH</th><th>DELTA VS BASELINE</th><th></th></tr></thead><tbody id="scenarioRows"><tr><td colspan="7">Belum ada skenario tersimpan.</td></tr></tbody></table></div>
+</section>
+
+<section class="section wrap" id="bandingkan">
+  <div class="section-head"><div><p class="eyebrow">06 / PERBANDINGAN</p><h2>Bandingkan<br><em>dengan adil.</em></h2></div><p class="section-desc">Perbandingan kini menggunakan modul multi-skenario agar setiap tawaran memakai mesin kalkulasi yang sama. Pajak yang belum terverifikasi tetap ditampilkan sebagai tanda pisah.</p></div>
+  <div class="notice"><span class="notice-icon">↗</span><div><b>Gunakan tabel multi-skenario</b><p>Simpan skenario pertama sebagai baseline, lalu ubah input dan simpan skenario berikutnya. Delta akan dihitung dari nilai parsial sebelum pajak.</p><a href="#scenarios">Buka multi-skenario ↓</a></div></div>
+</section>
+
+<section class="section wrap" id="negosiasi">
+  <div class="negotiate panel"><div><p class="eyebrow">07 / NEGOSIASI GAJI</p><h2>Mau bersih<br><em>sekian?</em></h2><p class="muted">Masukkan target setelah BPJS (sebelum pajak) untuk mendapatkan perkiraan gaji pokok.</p></div><div class="negotiate-input"><label class="field-label" for="target">Target per bulan</label><div class="money-input"><span>Rp</span><input id="target" inputmode="numeric" value="10000000"></div><div class="target-output"><span>Gaji pokok perkiraan</span><b id="grossTarget">Rp 10.309.279</b></div><button class="btn btn-full" id="copyNegotiation">Salin kalimat ↗</button></div></div>
+</section>
+
+<section class="section wrap" id="payslip">
+  <div class="section-head"><div><p class="eyebrow">08 / DOKUMEN</p><h2>Slip gaji<br><em>digital.</em></h2></div><p class="section-desc">Pratinjau slip dari input aktif. Komponen yang belum diverifikasi tidak akan diisi dengan angka perkiraan.</p></div>
+  <article class="payslip panel" id="payslipContent"><div class="payslip-head"><div><span class="eyebrow">TAKEHOME / PAYSLIP</span><h3>Ringkasan penghasilan</h3></div><label class="slip-period-label" for="payslipMonth">Periode <select id="payslipMonth" class="select"><option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option><option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option><option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option><option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option></select><b id="slipPeriod">2026</b></label></div><div class="payslip-grid"><div><span>PTKP</span><b id="slipPtkp">TK/0</b></div><div><span>Kategori TER</span><b id="slipTer">A · TER resmi</b></div><div><span>Penghasilan bruto tunai</span><b id="slipGross">—</b></div><div><span>Bruto kena pajak (termasuk iuran perusahaan tertentu)</span><b id="slipTaxableGross">—</b></div><div><span>Potongan BPJS pekerja</span><b id="slipBpjs">—</b></div><div><span>PPh 21</span><b id="slipPph21">— · masa pajak terakhir belum dihitung</b></div><div><span>Lebih bayar PPh 21</span><b id="slipOverpayment">—</b></div><div><span>Take-home final</span><b id="slipNet">— · komponen belum lengkap</b></div></div><div class="payslip-employer"><span>Iuran perusahaan (informasi terpisah)</span><b id="slipEmployer">—</b></div><p class="source-note">Dokumen simulasi, bukan bukti potong atau slip gaji resmi. Periksa seluruh parameter sebelum digunakan.</p></article>
+  <div class="table-actions"><button class="btn" id="printSlip">Cetak / Simpan PDF ↗</button></div>
+</section>
+
+<section class="section wrap" id="cara-kerja">
+  <div class="section-head"><div><p class="eyebrow">09 / TRANSPARANSI</p><h2>Hitung dengan<br><em>terbuka.</em></h2></div><p class="section-desc">TakeHome menunjukkan asumsi dan batasan. Estimasi ini bukan pengganti slip gaji, bukti potong, atau konsultasi pajak.</p></div>
+  <div class="steps"><div><span>01</span><b>Masukkan gaji</b><p>Isi gaji pokok, tunjangan, status PTKP, dan THR.</p></div><div><span>02</span><b>Hitung BPJS</b><p>Mesin menghitung iuran pekerja dan perusahaan berdasarkan parameter yang tersedia.</p></div><div><span>03</span><b>Periksa hasil</b><p>Bandingkan proyeksi dan pahami komponen yang belum dihitung.</p></div></div>
+  <div class="regulation panel"><div><p class="eyebrow">DASAR ATURAN & STATUS VERIFIKASI</p><h3>Referensi yang digunakan</h3></div><ul><li><span>PP 58/2023 & PMK 168/2023 — PPh 21 / TER</span><b class="status-ok">Tabel TER A/B/C diverifikasi</b></li><li><span>BPJS Kesehatan — Perpres 64/2020 jo. Perpres 59/2024</span><b class="status-ok">Tarif 1%/4%, batas Rp12 juta</b></li><li><span>BPJS Ketenagakerjaan — JP 2026</span><b class="status-ok">Rp10.547.400 Jan–Feb; Rp11.086.300 Mar–Des</b></li>
+<li><span>BPJS Ketenagakerjaan — JKK/JKM</span><b class="status-warn">Perlu status JKP dan keringanan Jan 2026</b></li><li><span>BPJS Kesehatan — batas bawah</span><b class="status-warn">UMK/UMP harus diisi pengguna</b></li></ul><p class="source-note">Sumber resmi: <a href="https://peraturan.bpk.go.id/Details/274247/pp-no-58-tahun-2023-tarif-pemotongan-pajak-penghasilan-pasal-21-atas-penghasilan" target="_blank" rel="noopener">PP 58/2023 — TER</a> · <a href="https://pajak.go.id/id/peraturan/wj1rkowdL2-168-tahun-2023" target="_blank" rel="noopener">PMK 168/2023</a> · <a href="https://www.pajak.go.id/id/siaran-pers/perhitungan-pph-21-lebih-mudah-berikut-ketentuannya" target="_blank" rel="noopener">DJP — TER</a> · <a href="https://peraturan.bpk.go.id/Download/178620/UU%20Nomor%207%20Tahun%202021.pdf" target="_blank" rel="noopener">UU 7/2021 — Pasal 17</a> · <a href="https://www.bpjsketenagakerjaan.go.id/penerima-upah.html" target="_blank" rel="noopener">BPJS Ketenagakerjaan</a> · <a href="https://494075.fs1.hubspotusercontent-na1.net/hubfs/494075/compliance-portal/notification-number-b1226022026.pdf" target="_blank" rel="noopener">Pemberitahuan BPJS JP 2026</a> · <a href="https://peraturan.bpk.go.id/Download/28927/PP%20Nomor%2044%20Tahun%202015.pdf" target="_blank" rel="noopener">PP 44/2015</a> · <a href="https://peraturan.bpk.go.id/Details/266186/pp-no-49-tahun-2023" target="_blank" rel="noopener">PP 49/2023 — rekomposisi JKP</a> · <a href="https://peraturan.bpk.go.id/Details/314624/pp-no-7-tahun-2025" target="_blank" rel="noopener">PP 7/2025 — keringanan JKK</a> · <a href="https://peraturan.bpk.go.id/Details/327872/pp-no-36-tahun-2025" target="_blank" rel="noopener">PP 36/2025 — perpanjangan sampai Jan 2026</a> · <a href="https://peraturan.bpk.go.id/Download/28931/PP%20Nomor%2045%20Tahun%202015.pdf" target="_blank" rel="noopener">PP 45/2015</a> · <a href="https://peraturan.bpk.go.id/Details/285181/perpres-no-59-tahun-2024" target="_blank" rel="noopener">Perpres 59/2024</a> · <a href="https://peraturan.bpk.go.id/Details/274247/pp-no-58-tahun-2023-tarif-pemotongan-pajak-penghasilan-pasal-21-atas-penghasilan" target="_blank" rel="noopener">PP 58/2023</a>.</p></div>
+  <div class="scope-note"><b>Ruang lingkup dan privasi</b><p>Simulator ini ditujukan untuk ilustrasi pegawai tetap orang pribadi dalam negeri pada pemberi kerja swasta. Belum mencakup pegawai tidak tetap, pesangon, status K/I, fasilitas PPh 21 ditanggung pemerintah/sektoral 2026, penghasilan natura, penghasilan dari pemberi kerja lain, skema instansi pemerintah, atau pengecualian BPJS Kesehatan usaha mikro/kecil. Bruto kena pajak memasukkan iuran JKK, JKM, dan BPJS Kesehatan yang dibayar perusahaan; iuran JHT/JP perusahaan dikecualikan sesuai PMK 168/2023. Biaya jabatan dan iuran JHT/JP pekerja dihitung otomatis; pengurang tambahan harus memenuhi syarat. Data input dan skenario disimpan lokal di browser; tidak dikirim ke server aplikasi. Pada perangkat bersama, gunakan Reset dan hapus data situs setelah selesai. Google Fonts dapat menerima permintaan font dari browser. Hasil harus dicocokkan dengan payroll kantor.</p></div>
+</section>
+
+<section class="section wrap" id="faq">
+  <div class="section-head"><div><p class="eyebrow">10 / FAQ</p><h2>Yang sering<br><em>ditanyakan.</em></h2></div></div>
+  <div class="faq-list">
+    <details><summary>Apa beda gaji kotor dan gaji bersih?</summary><p>Gaji kotor adalah penghasilan sebelum potongan. Gaji bersih adalah jumlah yang diterima setelah potongan seperti BPJS dan PPh 21.</p></details>
+    <details><summary>Apa itu TER?</summary><p>Tarif Efektif Rata-Rata adalah metode pemotongan PPh 21 bulanan untuk masa pajak selain masa pajak terakhir. Kategori dan tarifnya diatur dalam peraturan perpajakan.</p></details>
+    <details><summary>Kenapa pajak Desember bisa berbeda?</summary><p>Pada masa pajak terakhir, PPh 21 dihitung kembali berdasarkan penghasilan dan pengurang setahun, lalu dibandingkan dengan pemotongan bulan sebelumnya.</p></details>
+    <details><summary>Apakah BPJS dipotong dari tunjangan?</summary><p>Dasar upah BPJS dalam simulasi ini menggunakan gaji pokok ditambah tunjangan tetap. Komponen penghasilan lain dapat memiliki perlakuan berbeda sesuai ketentuan.</p></details>
+    <details><summary>Kenapa THR bisa memengaruhi pajak?</summary><p>THR merupakan tambahan penghasilan yang dapat memengaruhi penghasilan bruto pada masa pembayaran dan perhitungan pajak tahunan.</p></details>
+    <details><summary>Apakah hasilnya sama dengan slip gaji kantor?</summary><p>Belum tentu. Komponen tunjangan, fasilitas, pembulatan, status pajak, dan kebijakan payroll dapat berbeda. Gunakan hasil sebagai gambaran awal saja.</p></details>
+    <details><summary>Apakah dataku disimpan?</summary><p>Perhitungan berjalan di browser. Input terakhir disimpan secara lokal di perangkat melalui localStorage jika browser mengizinkannya. Tidak ada akun atau server backend.</p></details>
+    <details><summary>Bagaimana jika aku tidak punya NPWP?</summary><p>Pengaturan identitas pajak tidak dimodelkan dalam versi ini. Tarif TER yang digunakan berasal dari tabel PP 58/2023; periksa aturan identitas pajak yang berlaku untuk kondisi pribadi.</p></details>
+  </div>
+</section>
+</main>
+<footer class="footer wrap"><a class="brand" href="#"><span class="brand-dot"></span>TakeHome</a><p>Memahami gaji seharusnya tidak serumit menghitungnya.</p><div class="footer-bottom"><span>Dibuat untuk membantu, bukan sebagai nasihat pajak.</span><span>© 2026 TAKEHOME · VERSI 4.0</span></div></footer>
+<script type="module" src="js/main.js"></script>
+</body></html>
